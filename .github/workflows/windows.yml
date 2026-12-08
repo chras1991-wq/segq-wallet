@@ -1,0 +1,37 @@
+name: Windows build and tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Test application and real PQSB create/restore
+        run: python -B -m unittest discover -s wallet -p "test_*.py" -v
+      - name: Build launcher
+        run: python wallet/build_wallet.py
+      - name: Bundle runtime and create Windows package
+        run: python wallet/bundle_windows.py
+      - name: Verify package block map and payload
+        run: python wallet/verify_msix.py wallet-release/SegQWallet-0.2-x64.msix
+      - name: Preserve unsigned build for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SegQWallet-unsigned-windows-x64
+          path: |
+            wallet-release/SegQWallet-0.2-x64.msix
+            SegQWallet-source.zip
+          if-no-files-found: error
+          retention-days: 14

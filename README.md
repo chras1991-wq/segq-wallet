@@ -53,7 +53,7 @@ explorer source are not redistributed. See [third-party notices](THIRD_PARTY_NOT
 **Status: preparing a free-signing application; not approved, not signed.**
 We intend to apply to SignPath Foundation. No sponsorship, approval or signing
 availability is implied. If accepted, signed releases will carry the attribution:
-��Free code signing provided by SignPath.io, certificate by SignPath Foundation��.
+“Free code signing provided by SignPath.io, certificate by SignPath Foundation”.
 
 Repository owner `chras1991-wq` is the maintainer, reviewer and proposed signing
 approver. A release requires maintainer review and manual signing approval.
@@ -76,4 +76,3 @@ storage. Restore a second backup and compare the full address before any deposit
 Original wallet code: [MIT](LICENSE). Third-party notices and licenses remain in effect.
 The license does not grant rights to SegQ NFT artwork, third-party trademarks,
 personal data or vault secrets. This repository contains no NFT artwork or backups.
-

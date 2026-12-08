@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap rescap">
+  <Identity Name="zhouvimin.SegQWallet" Publisher="CN=0A4C1FF0-50CF-4257-BCDA-581444E56BE1" Version="0.2.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>SegQ Wallet</DisplayName>
+    <PublisherDisplayName>zhouvimin</PublisherDisplayName>
+    <Description>Public asset tracking and experimental local PQSB vault management.</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" /></Dependencies>
+  <Resources><Resource Language="en-US" /><Resource Language="zh-CN" /><Resource Language="es-ES" /><Resource Language="ja-JP" /><Resource Language="ko-KR" /><Resource Language="th-TH" /></Resources>
+  <Applications>
+    <Application Id="Wallet" Executable="SegQWallet.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="SegQ Wallet" Description="Experimental PQSB vault wallet"
+          BackgroundColor="#FFFFFF" Square150x150Logo="Assets\Logo150.png" Square44x44Logo="Assets\Logo44.png" />
+    </Application>
+  </Applications>
+  <Capabilities><Capability Name="internetClient" /><rescap:Capability Name="runFullTrust" /></Capabilities>
+</Package>
