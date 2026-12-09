@@ -1,0 +1,18 @@
+{
+  "name": "segq-wallet-next",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --minify --format=esm --target=es2022 --outfile=../../vercel-app/public/wallet-app/next.js --legal-comments=eof",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@scure/btc-signer": "2.4.1",
+    "@scure/bip32": "2.4.0",
+    "@scure/bip39": "2.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
+

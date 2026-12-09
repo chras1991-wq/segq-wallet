@@ -1,7 +1,7 @@
-export function validateAddress(address){
- if(typeof address!=='string'||address!==address.toLowerCase()||!/^bc1[qp][023456789acdefghjklmnpqrstuvwxyz]{38,86}$/.test(address))throw Error('Enter a lowercase Bitcoin mainnet native SegWit or Taproot address.');
+export function validateAddress(address,hrp='bc'){
+ if(typeof address!=='string'||address!==address.toLowerCase()||!['bc','tb'].includes(hrp)||!new RegExp('^'+hrp+'1[qp][023456789acdefghjklmnpqrstuvwxyz]{38,86}$').test(address))throw Error('Enter a lowercase Bitcoin mainnet native SegWit or Taproot address.');
  const chars='qpzry9x8gf2tvdw0s3jn54khce6mua7l',values=[...address.slice(3)].map(c=>chars.indexOf(c));
- let check=1;for(const value of [3,3,0,2,3,...values]){const top=check>>>25;check=(((check&0x1ffffff)<<5)^value)>>>0;[0x3b6a57b2,0x26508e6d,0x1ea119fa,0x3d4233dd,0x2a1462b3].forEach((g,b)=>{if((top>>>b)&1)check=(check^g)>>>0;});}
+ let check=1;for(const value of [...[...hrp].map(c=>c.charCodeAt(0)>>>5),0,...[...hrp].map(c=>c.charCodeAt(0)&31),...values]){const top=check>>>25;check=(((check&0x1ffffff)<<5)^value)>>>0;[0x3b6a57b2,0x26508e6d,0x1ea119fa,0x3d4233dd,0x2a1462b3].forEach((g,b)=>{if((top>>>b)&1)check=(check^g)>>>0;});}
  const version=values[0];if(check!==(version===0?1:0x2bc830a3))throw Error('Address checksum failed. Check the full address.');
  let acc=0,bits=0;const program=[];for(const value of values.slice(1,-6)){acc=(acc<<5)|value;bits+=5;while(bits>=8){bits-=8;program.push((acc>>>bits)&255);}}
  if(bits>=5||((acc<<(8-bits))&255)||(version===0?![20,32].includes(program.length):version!==1||program.length!==32))throw Error('Unsupported witness program.');

@@ -1,4 +1,5 @@
 __pycache__/
+node_modules/
 *.pyc
 *.pyo
 *.env
@@ -17,3 +18,4 @@ vercel-app/
 wallet/wallet-payload.zip
 wallet/Wallet.ico
 SegQWallet-source.zip
+

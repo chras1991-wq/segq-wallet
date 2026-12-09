@@ -10,6 +10,9 @@
     },
     "api/wallet-bitcoin.js": {
       "maxDuration": 60
+    },
+    "api/wallet-testnet.js": {
+      "maxDuration": 60
     }
   },
   "headers": [
