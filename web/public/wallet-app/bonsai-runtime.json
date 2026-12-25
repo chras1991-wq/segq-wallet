@@ -1,0 +1,11 @@
+{
+  "library": "zpq-blake2-160",
+  "libraryVersion": "0.5.0-alpha.1",
+  "mode": "Regular",
+  "buildCommit": "3d0de58a00e941fdf3b9f264de972321991d284c",
+  "buildRun": "https://github.com/chras1991-wq/segq-wallet/actions/runs/51700623370",
+  "wasmSha256": "78578ce28078989c60996754c0660ee201235c144ab01ea3ddc21cc392b0fb38",
+  "bitcoinSpending": false,
+  "bitcoinAddress": null,
+  "status": "experimental-local-pq-profile-only"
+}

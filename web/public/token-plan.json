@@ -1,0 +1,22 @@
+{
+  "schema": "bonsai-token-plan-v1",
+  "status": "draft-not-issued",
+  "displayName": "Bonsai",
+  "displayTicker": "BONSAI",
+  "targetChain": "bitcoin-mainnet",
+  "candidateProtocol": "runes",
+  "protocolFinalized": false,
+  "plannedTotalTokens": "21000000",
+  "divisibility": null,
+  "premineBaseUnits": null,
+  "mintAmountBaseUnits": null,
+  "mintCap": null,
+  "allocation": null,
+  "nameAvailabilityVerified": false,
+  "runeId": null,
+  "issuanceTxid": null,
+  "bitcoinDepositAddress": null,
+  "pqBitcoinSpendingReady": false,
+  "shieldedTransfersImplemented": false,
+  "notes": "A planning document, not an issued token or Bitcoin consensus rule. No minting, sale or broadcast is enabled. Exact base-unit supply and allocation require final protocol validation."
+}

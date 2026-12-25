@@ -25,11 +25,15 @@
         },
         {
           "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
+          "value": "no-referrer"
         },
         {
           "key": "X-Frame-Options",
           "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
         }
       ]
     },
@@ -55,14 +59,52 @@
       "source": "/wallet-app/(.*)",
       "headers": [
         {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://mempool.space; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
-        },
-        {
           "key": "Cache-Control",
           "value": "no-cache"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/collection.html",
+      "destination": "/#token",
+      "permanent": false
+    },
+    {
+      "source": "/nft.html",
+      "destination": "/#token",
+      "permanent": false
+    },
+    {
+      "source": "/archive.html",
+      "destination": "/#token",
+      "permanent": false
+    },
+    {
+      "source": "/masters.html",
+      "destination": "/#token",
+      "permanent": false
+    },
+    {
+      "source": "/saved.html",
+      "destination": "/#token",
+      "permanent": false
+    },
+    {
+      "source": "/work.html",
+      "destination": "/#token",
+      "permanent": false
+    },
+    {
+      "source": "/proof.html",
+      "destination": "/#token",
+      "permanent": false
+    },
+    {
+      "source": "/orders.html",
+      "destination": "/recovery.html",
+      "permanent": false
     }
   ]
 }

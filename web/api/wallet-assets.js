@@ -29,19 +29,4 @@ export async function collectAssets(address,read){
  }}
  await Promise.all(Array.from({length:Math.min(4,matches.length)},worker));return assets.sort((a,b)=>a.edition-b.edition);
 }
-export default async function handler(req,res){
- res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.setHeader('X-Content-Type-Options','nosniff');
- const send=(status,data)=>{res.statusCode=status;res.end(JSON.stringify(data));};
- if(req.method!=='GET')return send(405,{error:'GET only.'});
- const url=new URL(req.url,'https://segq.vercel.app');let address;
- try{if(url.searchParams.getAll('address').length!==1)throw Error();address=validateAddress(url.searchParams.get('address'));}catch{return send(400,{error:'Invalid public Bitcoin address.'});}
- const signal=AbortSignal.timeout(45000);
- async function read(url){
-  const response=await fetch(url,{headers:{Accept:'application/json'},signal,redirect:'error'});
-  if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error('Indexer unavailable.');
-  // Bound memory consumption even when an upstream omits Content-Length.
-  const reader=response.body.getReader();let size=0;const chunks=[];for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>4*1024*1024){await reader.cancel();throw Error('Oversized indexer result.');}chunks.push(value);}
-  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
- }
- try{return send(200,{complete:true,assets:await collectAssets(address,read),checkedAt:new Date().toISOString(),evidence:'SegQ issuance registry + ord + mempool.space (indexer reported)'});}catch{return send(503,{complete:false,error:'Ownership index unavailable. No asset count is asserted.'});}
-}
+export default async function handler(req,res){res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.statusCode=410;res.end(JSON.stringify({error:'Collectible gameplay is retired. No new token has been issued.'}));}

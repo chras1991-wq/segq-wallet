@@ -1,0 +1,18 @@
+name: Bonsai site checks
+on:
+  push:
+    paths:
+      - 'web/**'
+      - 'bonsai-tests/**'
+      - '.github/workflows/bonsai-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check retired routes and local PQ profiles
+        run: node --test bonsai-tests/*.test.mjs
+

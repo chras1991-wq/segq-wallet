@@ -1,3 +1,19 @@
+<!-- BONSAI-CURRENT -->
+# Bonsai
+
+The current website is an independent Bitcoin token and post-quantum research
+project at https://segq.vercel.app/. The planned token supply is 21 million;
+no token is issued and no Bitcoin deposit or spending flow is active.
+
+The current local profile tool integrates the pinned experimental Bonsai
+reference implementation. It is not a spendable Bitcoin wallet and is not
+associated with Valar Group or Zcash. See [current status](BONSAI-STATUS.md),
+[reference adapter](bonsai-wasm/README.md) and [issuance draft](web/public/token-plan.json).
+The previous collectible and ordinary-wallet flows are retired. The software
+below is retained as legacy research source and does not describe a live service.
+
+---
+
 # SegQ Wallet
 
 An experimental Windows desktop application for local PQSB vault creation and
@@ -53,7 +69,7 @@ explorer source are not redistributed. See [third-party notices](THIRD_PARTY_NOT
 **Status: preparing a free-signing application; not approved, not signed.**
 We intend to apply to SignPath Foundation. No sponsorship, approval or signing
 availability is implied. If accepted, signed releases will carry the attribution:
-“Free code signing provided by SignPath.io, certificate by SignPath Foundation”.
+��Free code signing provided by SignPath.io, certificate by SignPath Foundation��.
 
 Repository owner `chras1991-wq` is the maintainer, reviewer and proposed signing
 approver. A release requires maintainer review and manual signing approval.
@@ -76,3 +92,4 @@ storage. Restore a second backup and compare the full address before any deposit
 Original wallet code: [MIT](LICENSE). Third-party notices and licenses remain in effect.
 The license does not grant rights to SegQ NFT artwork, third-party trademarks,
 personal data or vault secrets. This repository contains no NFT artwork or backups.
+
