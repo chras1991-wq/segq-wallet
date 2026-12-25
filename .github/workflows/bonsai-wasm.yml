@@ -1,0 +1,38 @@
+name: Bonsai reference WASM
+on:
+  push:
+    paths:
+      - 'bonsai-wasm/**'
+      - '.github/workflows/bonsai-wasm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: 1.98.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Rust and WASM target
+        run: rustup toolchain install 1.98.0 --profile minimal --target wasm32-unknown-unknown
+      - name: Upstream vector and signing interoperability
+        run: cargo test --locked --manifest-path bonsai-wasm/Cargo.toml
+      - name: Build reference key generator
+        run: cargo build --locked --release --target wasm32-unknown-unknown --manifest-path bonsai-wasm/Cargo.toml
+      - name: Verify browser transport
+        run: node bonsai-wasm/verify-wasm.mjs bonsai-wasm/target/wasm32-unknown-unknown/release/bonsai_browser_adapter.wasm
+      - name: Prepare artifact
+        run: |
+          mkdir -p artifact
+          cp bonsai-wasm/target/wasm32-unknown-unknown/release/bonsai_browser_adapter.wasm artifact/bonsai.wasm
+          cp bonsai-wasm/Cargo.lock artifact/Cargo.lock
+          printf '%s\n' "$GITHUB_SHA" > artifact/REVISION.txt
+          cd artifact
+          sha256sum bonsai.wasm Cargo.lock REVISION.txt > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bonsai-reference-wasm
+          path: artifact/
+          retention-days: 14
+
