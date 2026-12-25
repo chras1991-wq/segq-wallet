@@ -1,1 +1,1 @@
-export default function handler(req,res){res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.statusCode=410;res.end(JSON.stringify({error:'Ordinary Bitcoin wallet operations are retired. Bonsai post-quantum Bitcoin spending is not available.'}));}
+export default function handler(req,res){res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.statusCode=410;res.end(JSON.stringify({error:'Ordinary Bitcoin wallet operations are retired. Gonsai PQSB Bitcoin spending is not available.'}));}

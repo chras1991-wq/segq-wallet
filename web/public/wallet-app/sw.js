@@ -1,4 +1,1 @@
-const CACHE='bonsai-profile-shell-v1',FILES=['./','./index.html','./bonsai-profile.js','./bonsai-worker.js','./bonsai-runtime.json','./bonsai.wasm','./manifest.webmanifest','./icon.svg'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('segq-wallet-shell-')||(k.startsWith('bonsai-profile-shell-')&&k!==CACHE)).map(k=>caches.delete(k))))));
-self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==self.location.origin||url.search||!FILES.some(file=>new URL(file,self.registration.scope).pathname===url.pathname))return;event.respondWith(fetch(event.request).catch(()=>caches.match(event.request).then(r=>r||Response.error())));});
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('bonsai-')||key.startsWith('segq-wallet-shell-'))await caches.delete(key);}await self.clients.claim();})()));

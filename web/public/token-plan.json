@@ -1,8 +1,8 @@
 {
-  "schema": "bonsai-token-plan-v1",
+  "schema": "gonsai-token-plan-v1",
   "status": "draft-not-issued",
-  "displayName": "Bonsai",
-  "displayTicker": "BONSAI",
+  "displayName": "Gonsai",
+  "displayTicker": "GONSAI",
   "targetChain": "bitcoin-mainnet",
   "candidateProtocol": "runes",
   "protocolFinalized": false,

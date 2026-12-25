@@ -1,9 +1,9 @@
-name: Bonsai site checks
+name: Gonsai site checks
 on:
   push:
     paths:
       - 'web/**'
-      - 'bonsai-tests/**'
+      - 'gonsai-tests/**'
       - '.github/workflows/bonsai-site.yml'
   workflow_dispatch:
 permissions:
@@ -13,6 +13,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check retired routes and local PQ profiles
-        run: node --test bonsai-tests/*.test.mjs
-
+      - run: node --test gonsai-tests/*.test.mjs
